@@ -138,7 +138,7 @@ def collate_fn(data):
     labels = [int(tuple_x['label']) for tuple_x in data]
     token = BertTokenizer.from_pretrained(bert_data_path + '/base_model/bert-base-chinese',
                                           cache_dir=bert_data_path + '/model/')
-    data = token.batch_encode_plus(batch_text_or_text_pairs=sentences,
+    data = token(sentences,
                                    truncation=True,
                                    max_length=max_length,
                                    padding='max_length',
